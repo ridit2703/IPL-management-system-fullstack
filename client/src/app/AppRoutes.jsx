@@ -82,6 +82,13 @@ import PlayerDetails from "../features/player/pages/PlayerDetails";
 import CreatePlayer from "../features/player/pages/CreatePlayer";
 import EditPlayer from "../features/player/pages/EditPlayer";
 
+
+import CreateMatch from "../features/match/pages/CreateMatch";
+import Matches from "../features/match/pages/Matches";
+import MatchDetails from "../features/match/pages/MatchDetails";
+import EditMatch from "../features/match/pages/EditMatch";
+
+
 function AppRoutes() {
   return (
     <Routes>
@@ -108,6 +115,9 @@ function AppRoutes() {
           <Route path="/owner/my-team" element={<div>My Team</div>} />
         </Route>
 
+        <Route path="/matches" element={<Matches />} />
+        <Route path="/matches/:id" element={<MatchDetails />} />
+
         {/* Admin-only routes */}
         <Route element={<RoleRoute allowedRoles={["admin"]} />}>
           <Route path="/admin" element={<AdminDashboard />} />
@@ -117,6 +127,9 @@ function AppRoutes() {
 
           <Route path="/players/create" element={<CreatePlayer />} />
           <Route path="/players/edit/:id" element={<EditPlayer />} />
+
+          <Route path="/matches/create" element={<CreateMatch />} />
+          <Route path="/matches/edit/:id" element={<EditMatch />} />
         </Route>
 
         {/* Player-only routes */}

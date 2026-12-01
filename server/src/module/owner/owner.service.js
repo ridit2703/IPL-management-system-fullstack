@@ -53,7 +53,7 @@ const getOwnerProfile = async (userId) => {
     role: "owner",
   })
     .select("-password -refreshToken")
-    .populate("team");
+    .populate("team","name shortName logo");
 
   if (!owner) {
     throw ApiError.notFound("Owner not found");

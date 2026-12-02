@@ -9,7 +9,7 @@ import {
   deleteMatchController,
 } from "./match.controller.js";
 
-import validate from "../../common/middleware/validate.js";
+import validate from "../../common/middleware/validate.middleware.js";
 
 import CreateMatchDto from "./dto/create-match.dto.js";
 import UpdateMatchDto from "./dto/update-match.dto.js";

@@ -5,6 +5,9 @@ import authRoute from "./module/auth/auth.routes.js";
 import teamRoute from "./module/team/team.routes.js"
 import playerRoute from "./module/player/player.routes.js";
 import matchRoute from "./module/match/match.routes.js";
+import invitationRoute from "./module/invitation/invitation.routes.js";
+
+
 import cors from "cors";
 const app = express();
 
@@ -27,5 +30,7 @@ app.use("/api/auth", authRoute);
 app.use("/api/teams",teamRoute);
 app.use("/api/players", playerRoute);
 app.use("/api/matches", matchRoute);
+
+app.use("/api/invitations", invitationRoute);
 
 export default app;

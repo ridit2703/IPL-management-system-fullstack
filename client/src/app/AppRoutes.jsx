@@ -88,6 +88,9 @@ import Matches from "../features/match/pages/Matches";
 import MatchDetails from "../features/match/pages/MatchDetails";
 import EditMatch from "../features/match/pages/EditMatch";
 
+import CreateInvitation from "../features/invitation/pages/CreateInvitation";
+import AcceptInvitation from "../features/invitation/pages/AcceptInvitation";
+
 
 function AppRoutes() {
   return (
@@ -96,6 +99,8 @@ function AppRoutes() {
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+
+      <Route path="/accept-invitation" element={<AcceptInvitation />} />
 
       {/* All authenticated users */}
       <Route element={<ProtectedRoute />}>
@@ -121,6 +126,11 @@ function AppRoutes() {
         {/* Admin-only routes */}
         <Route element={<RoleRoute allowedRoles={["admin"]} />}>
           <Route path="/admin" element={<AdminDashboard />} />
+
+          <Route
+    path="/admin/invitations/create"
+    element={<CreateInvitation />}
+  />
 
           <Route path="/teams/create" element={<CreateTeam />} />
           <Route path="/teams/edit/:id" element={<EditTeam />} />

@@ -1,0 +1,64 @@
+
+.accept-invitation-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+.accept-invitation-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.accept-invitation-card h2 {
+  margin-bottom: 10px;
+}
+
+.accept-invitation-card > p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.accept-invitation-card .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.accept-invitation-card input {
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.accept-invitation-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: white;
+  cursor: pointer;
+}
+
+.accept-invitation-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.accept-invitation-card a {
+  color: #1d4ed8;
+}
+
+.accept-invitation-card .invitation-error {
+  color: #dc2626;
+  margin-bottom: 12px;
+}

@@ -1,0 +1,84 @@
+
+.invitation-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.invitation-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 28px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.invitation-card h2 {
+  margin-bottom: 8px;
+}
+
+.invitation-card > p {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form-group label,
+.invitation-result label {
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.invitation-result input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.invitation-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.invitation-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.invitation-error {
+  color: #dc2626;
+  margin-bottom: 12px;
+}
+
+.invitation-success {
+  color: #15803d;
+  margin-bottom: 12px;
+}
+
+.invitation-result {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invitation-result p {
+  color: #666;
+  font-size: 13px;
+}

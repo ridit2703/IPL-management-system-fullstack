@@ -100,7 +100,7 @@ function AdminDashboard() {
         ))}
       </section>
 
-      <section className="admin-management">
+      {/* <section className="admin-management">
         <h2>Management</h2>
 
         <div className="management-grid">
@@ -124,7 +124,51 @@ function AdminDashboard() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+
+      <section className="admin-management">
+  <h2>Management</h2>
+
+  <div className="management-grid">
+    <div className="management-card">
+      <h3>Team Management</h3>
+      <p>View, create, update and manage IPL teams.</p>
+
+      <div className="management-actions">
+        <Link to="/teams">View Teams</Link>
+        <Link to="/teams/create">Add Team</Link>
+      </div>
+    </div>
+
+    <div className="management-card">
+      <h3>Player Management</h3>
+      <p>Manage players, profiles and performance statistics.</p>
+
+      <div className="management-actions">
+        <Link to="/players">View Players</Link>
+        <Link to="/players/create">Add Player</Link>
+      </div>
+    </div>
+
+    <div className="management-card">
+      <h3>Invitation Management</h3>
+      <p>
+        Invite owners, players, and administrators to join the IPL system.
+      </p>
+
+      <div className="management-actions">
+        <Link to="/admin/invitations/create">
+          Create Invitation
+        </Link>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
 
       <section className="admin-recent">
         <h2>Recently Added Players</h2>

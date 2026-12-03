@@ -150,7 +150,7 @@ export const acceptInvitation = async (data) => {
   // Mark invitation as accepted.
   invitation.status = "accepted";
   invitation.acceptedAt = new Date();
-  invitation.tokenHash = undefined;
+  //invitation.tokenHash = undefined;
 
   await invitation.save();
 

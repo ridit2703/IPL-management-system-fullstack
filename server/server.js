@@ -13,7 +13,7 @@ const start=async()=>{
 
         await connectDB();
 
-        app.listen(PORT,()=>{
+        app.listen(PORT,"0.0.0.0",()=>{
             console.log(`server is running at ${PORT}`)
         })
 

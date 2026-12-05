@@ -110,17 +110,30 @@ const updateOwner = async (userId, updateData) => {
 
 
 // DELETE OWNER
-const deleteOwner = async (userId) => {
-  const owner = await User.findOneAndDelete({
-    _id: userId,
-    role: "owner",
-  });
+// const deleteOwner = async (userId) => {
+//   const owner = await User.findOneAndDelete({
+//     _id: userId,
+//     role: "owner",
+//   });
 
-  if (!owner) {
-    throw ApiError.notFound("Owner not found");
+//   if (!owner) {
+//     throw ApiError.notFound("Owner not found");
+//   }
+
+//   return true;
+// };
+
+const deleteOwnerController = async (req, res, next) => {
+  try {
+    await deleteOwner(req.params.id);
+
+    return ApiResponse.ok(
+      res,
+      "Owner deleted successfully"
+    );
+  } catch (error) {
+    next(error);
   }
-
-  return true;
 };
 
 

@@ -1,55 +1,187 @@
 
-.players-page {
-  padding: 25px;
+/* ================================
+   Player Create / Edit Pages
+================================ */
+
+.player-form-page {
+  width: min(100% - 40px, 850px);
+  margin: 40px auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
 }
 
-.players-header {
+.player-form-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
-}
-
-.players-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 20px;
-}
-
-.player-card {
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 15px;
-  background: white;
-}
-
-.player-photo {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.player-info h3 {
-  margin-bottom: 8px;
-}
-
-.player-stats {
-  display: flex;
   justify-content: space-between;
-  margin: 15px 0;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-.player-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 12px;
+.player-form-header h1 {
+  margin: 0;
+  color: #172554;
+  font-size: 27px;
+  font-weight: 700;
 }
 
-.add-player-btn {
-  padding: 10px 15px;
-  background: #1769aa;
-  color: white;
+.player-form-header a {
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
-  border-radius: 6px;
+}
+
+.player-form-header a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* ================================
+   Player Form
+================================ */
+
+.player-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-group label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group select {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.form-group select:disabled {
+  cursor: not-allowed;
+  background: #f1f5f9;
+}
+
+/* Active Player Checkbox */
+
+.form-group:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+  align-self: center;
+}
+
+.form-group input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+/* ================================
+   Submit Button
+================================ */
+
+.player-submit-btn {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 12px 20px;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.player-submit-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.player-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================================
+   Error Messages
+================================ */
+
+.player-error {
+  margin: 12px 0;
+  padding: 12px 15px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ================================
+   Responsive Design
+================================ */
+
+@media (max-width: 650px) {
+  .player-form-page {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .player-form-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .player-form-header h1 {
+    font-size: 23px;
+  }
+
+  .player-form {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .player-submit-btn {
+    grid-column: 1;
+  }
 }

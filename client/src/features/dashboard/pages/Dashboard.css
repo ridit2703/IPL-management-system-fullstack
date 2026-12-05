@@ -1,0 +1,455 @@
+
+/* Main Dashboard */
+.dashboard-page {
+  min-height: 100vh;
+  background: #f5f7fc;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+.dashboard-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-nav {
+  max-width: 1280px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.dashboard-brand {
+  color: #2563eb;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.dashboard-brand span {
+  color: #1e293b;
+}
+
+.dashboard-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.dashboard-nav-links a {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.dashboard-nav-links a:hover {
+  color: #2563eb;
+}
+
+.dashboard-user {
+  color: #475569;
+  font-size: 14px;
+}
+
+.dashboard-button {
+  padding: 9px 17px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.dashboard-login {
+  border: 1px solid #2563eb;
+  color: #2563eb !important;
+}
+
+.dashboard-login:hover {
+  background: #eff6ff;
+}
+
+.dashboard-register {
+  background: #2563eb;
+  color: #ffffff !important;
+}
+
+.dashboard-register:hover {
+  background: #1d4ed8;
+}
+
+.dashboard-logout {
+  border: none;
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.dashboard-logout:hover {
+  background: #fecaca;
+}
+
+/* Main Content */
+.dashboard-main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 40px 24px;
+}
+
+/* Hero Section */
+.dashboard-hero {
+  padding: 48px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #eff6ff, #f8fafc, #fefce8);
+  border: 1px solid #dbeafe;
+}
+
+.dashboard-eyebrow {
+  margin-bottom: 14px;
+  color: #ca8a04;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.dashboard-hero h1 {
+  margin-bottom: 18px;
+  color: #172554;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.dashboard-hero > p:not(.dashboard-eyebrow) {
+  max-width: 650px;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.dashboard-hero-cta {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 13px 24px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.dashboard-hero-cta:hover {
+  background: #1d4ed8;
+}
+
+.dashboard-welcome-back strong {
+  color: #2563eb;
+}
+
+/* Error and Loading */
+.dashboard-error {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.dashboard-loading {
+  padding: 48px 0;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Statistics */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 40px 0;
+}
+
+.dashboard-stat-card {
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard-stat-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.dashboard-stat-card h2 {
+  margin-top: 10px;
+  color: #2563eb;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+/* Sections */
+.dashboard-section {
+  margin-bottom: 48px;
+}
+
+.dashboard-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dashboard-section-heading h2 {
+  color: #1e293b;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.dashboard-section-heading a,
+.dashboard-explore-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dashboard-section-heading a:hover,
+.dashboard-explore-link:hover {
+  text-decoration: underline;
+}
+
+/* Today's Match Cards */
+.dashboard-match-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dashboard-match-card {
+  display: block;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1e293b;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+  transition: 0.2s ease;
+}
+
+.dashboard-match-card:hover {
+  border-color: #93c5fd;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.08);
+}
+
+.dashboard-match-date {
+  margin-bottom: 12px;
+  color: #2563eb;
+  font-size: 14px;
+}
+
+.dashboard-match-card h3 {
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dashboard-match-status {
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Upcoming Matches */
+.dashboard-upcoming-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dashboard-upcoming-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1e293b;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.dashboard-upcoming-card:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.dashboard-upcoming-date {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Empty State */
+.dashboard-empty {
+  padding: 32px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Explore Teams and Players */
+.dashboard-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.dashboard-explore-card {
+  padding: 28px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+  transition: 0.2s ease;
+}
+
+.dashboard-explore-card:hover {
+  border-color: #93c5fd;
+  transform: translateY(-3px);
+}
+
+.dashboard-explore-card h2 {
+  margin-bottom: 14px;
+  color: #1e293b;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.dashboard-explore-card p {
+  margin-bottom: 20px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* Role-Based Features */
+.dashboard-role-card {
+  margin-bottom: 48px;
+  padding: 28px;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  background: #fffbeb;
+}
+
+.dashboard-role-card h2 {
+  margin-bottom: 12px;
+  color: #92400e;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.dashboard-role-card > p {
+  margin-bottom: 20px;
+  color: #78716c;
+}
+
+.dashboard-role-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-role-actions a {
+  padding: 12px 20px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2563eb;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.dashboard-role-actions a:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Footer */
+.dashboard-footer {
+  padding: 24px;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-main {
+    padding: 24px 16px;
+  }
+
+  .dashboard-hero {
+    padding: 28px 22px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 30px;
+  }
+
+  .dashboard-stats,
+  .dashboard-match-grid,
+  .dashboard-explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-nav-links {
+    gap: 12px;
+  }
+
+  .dashboard-upcoming-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

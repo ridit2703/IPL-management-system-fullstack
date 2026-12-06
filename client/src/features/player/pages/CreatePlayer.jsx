@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import PlayerForm from "../components/PlayerForm";
 import { createPlayer } from "../player.service";
-import "../player.css";
+import "../Player.css";
 
 function CreatePlayer() {
   const navigate = useNavigate();

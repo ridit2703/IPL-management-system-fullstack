@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import "../Player.css"
 
 function PlayerCard({ player, isAdmin, onDelete }) {
   return (

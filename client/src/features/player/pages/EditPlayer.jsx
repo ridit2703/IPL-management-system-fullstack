@@ -7,7 +7,9 @@ import {
   getPlayerById,
   updatePlayer,
 } from "../player.service";
-import "../player.css";
+import "../Player.css";
+
+
 
 function EditPlayer() {
   const { id } = useParams();

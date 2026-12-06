@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { getAllTeams } from "../../team/team.service";
-
+import "../Player.css"
 function PlayerForm({
   initialData = {},
   onSubmit,

@@ -1,187 +1,349 @@
 
-/* ================================
-   Player Create / Edit Pages
-================================ */
+/* =========================================
+   PLAYER CREATE / EDIT PAGES
+========================================= */
 
 .player-form-page {
   width: min(100% - 40px, 850px);
   margin: 40px auto;
-  padding: 32px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+  padding: 34px;
   box-sizing: border-box;
+
+  background: linear-gradient(145deg, #ffffff, #f8fafc);
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow:
+    0 12px 35px rgba(15, 23, 42, 0.06),
+    0 2px 6px rgba(15, 23, 42, 0.03);
+
+  animation: playerPageEnter 0.5s ease both;
 }
+
+/* =========================================
+   PAGE HEADER
+========================================= */
 
 .player-form-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 28px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #e5e7eb;
+
+  margin-bottom: 30px;
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .player-form-header h1 {
   margin: 0;
   color: #172554;
-  font-size: 27px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
 }
 
 .player-form-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 9px 14px;
   color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .player-form-header a:hover {
   color: #1d4ed8;
-  text-decoration: underline;
+  background: #dbeafe;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.1);
 }
 
-/* ================================
-   Player Form
-================================ */
+/* =========================================
+   PLAYER FORM
+========================================= */
 
 .player-form {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 23px;
+
+  animation: playerContentEnter 0.6s ease both;
+  animation-delay: 0.1s;
 }
 
-.form-group {
+.player-form .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
 }
 
-.form-group label {
+.player-form .form-group label {
   color: #334155;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.1px;
 }
 
-.form-group input:not([type="checkbox"]),
-.form-group select {
+/* =========================================
+   INPUTS AND SELECT
+========================================= */
+
+.player-form .form-group input:not([type="checkbox"]),
+.player-form .form-group select {
   width: 100%;
-  height: 44px;
-  padding: 0 13px;
-  color: #1e293b;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 14px;
+  height: 46px;
+  padding: 0 14px;
   box-sizing: border-box;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
 
-.form-group input:focus,
-.form-group select:focus {
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
-.form-group input::placeholder {
+.player-form .form-group input::placeholder {
   color: #94a3b8;
 }
 
-.form-group select:disabled {
-  cursor: not-allowed;
-  background: #f1f5f9;
+.player-form .form-group input:focus,
+.player-form .form-group select:focus {
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
 }
 
-/* Active Player Checkbox */
+.player-form .form-group select {
+  cursor: pointer;
+}
 
-.form-group:has(input[type="checkbox"]) {
+.player-form .form-group select:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* =========================================
+   ACTIVE PLAYER CHECKBOX
+========================================= */
+
+.player-form .checkbox-group {
   flex-direction: row;
   align-items: center;
   align-self: center;
+  gap: 12px;
+  min-height: 46px;
 }
 
-.form-group input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
+.player-form .checkbox-group label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.player-form .checkbox-group input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+
   accent-color: #2563eb;
   cursor: pointer;
 }
 
-/* ================================
-   Submit Button
-================================ */
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
 
-.player-submit-btn {
+.player-form .player-submit-btn,
+.player-form button[type="submit"] {
   grid-column: 1 / -1;
   width: 100%;
-  min-height: 46px;
-  margin-top: 8px;
+  min-height: 48px;
+  margin-top: 7px;
   padding: 12px 20px;
+
   color: #ffffff;
-  background: #2563eb;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   border: none;
-  border-radius: 8px;
+  border-radius: 11px;
+
+  font-family: inherit;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 650;
+
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.16);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.player-submit-btn:hover:not(:disabled) {
-  background: #1d4ed8;
-  transform: translateY(-1px);
+.player-form .player-submit-btn:hover:not(:disabled),
+.player-form button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
 }
 
-.player-submit-btn:disabled {
+.player-form .player-submit-btn:active:not(:disabled),
+.player-form button[type="submit"]:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.player-form .player-submit-btn:disabled,
+.player-form button[type="submit"]:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
-/* ================================
-   Error Messages
-================================ */
+/* =========================================
+   ERROR MESSAGES
+========================================= */
 
-.player-error {
-  margin: 12px 0;
-  padding: 12px 15px;
+.player-form .player-error,
+.player-form .form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 13px 15px;
+
   color: #b91c1c;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: 8px;
+  border-radius: 10px;
+
   font-size: 14px;
+  line-height: 1.5;
+
+  animation: errorShake 0.35s ease;
 }
 
-/* ================================
-   Responsive Design
-================================ */
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes playerPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes playerContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes errorShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 650px) {
   .player-form-page {
     width: calc(100% - 24px);
-    margin: 20px auto;
-    padding: 20px;
+    margin: 22px auto;
+    padding: 22px;
+    border-radius: 15px;
   }
 
   .player-form-header {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
+    gap: 13px;
+    margin-bottom: 24px;
   }
 
   .player-form-header h1 {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .player-form {
     grid-template-columns: 1fr;
-    gap: 17px;
+    gap: 18px;
   }
 
-  .player-submit-btn {
+  .player-form .player-submit-btn,
+  .player-form button[type="submit"] {
     grid-column: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .player-form-page {
+    padding: 17px;
+  }
+
+  .player-form-header h1 {
+    font-size: 21px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .player-form-page,
+  .player-form,
+  .player-form-header a,
+  .player-form input,
+  .player-form select,
+  .player-form button {
+    animation: none !important;
+    transition: none !important;
   }
 }

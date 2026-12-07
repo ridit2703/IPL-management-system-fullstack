@@ -1,17 +1,17 @@
 
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-
+//import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import useAuth from "../../../hooks/useAuth";
-import { logoutUser } from "../../auth/auth.service";
+//import { logoutUser } from "../../auth/auth.service";
 import "./Dashboard.css";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL;
 
 function Dashboard() {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
 
   const [matches, setMatches] = useState([]);
   const [teams, setTeams] = useState([]);
@@ -69,15 +69,15 @@ function Dashboard() {
     fetchDashboardData();
   }, []);
 
-  async function handleLogout() {
-    try {
-      await logoutUser();
-      logout();
-      navigate("/login", { replace: true });
-    } catch (err) {
-      setError(err.message || "Logout failed. Please try again.");
-    }
-  }
+  // async function handleLogout() {
+  //   try {
+  //     await logoutUser();
+  //     logout();
+  //     navigate("/login", { replace: true });
+  //   } catch (err) {
+  //     setError(err.message || "Logout failed. Please try again.");
+  //   }
+  // }
 
   const getMatchDate = (match) =>
     new Date(match.date || match.matchDate || match.startTime);
@@ -122,7 +122,7 @@ function Dashboard() {
   return (
     <div className="dashboard-page">
       {/* Navigation */}
-      <header className="dashboard-header">
+      {/* <header className="dashboard-header">
         <nav className="dashboard-nav">
           <Link to="/dashboard" className="dashboard-brand">
             IPL<span> Manager</span>
@@ -176,7 +176,7 @@ function Dashboard() {
             )}
           </div>
         </nav>
-      </header>
+      </header> */}
 
       <main className="dashboard-main">
         {/* Hero */}

@@ -261,3 +261,63 @@
     transition: none !important;
   }
 }
+
+/* Login and Register container */
+.navbar-auth-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Common button styles */
+.navbar-auth-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+/* Login - subtle outline */
+.navbar-auth-links a:first-child {
+  color: #e5e7eb;
+  background: transparent;
+  border: 1px solid #475569;
+}
+
+.navbar-auth-links a:first-child:hover {
+  color: #ffffff;
+  background: #334155;
+  border-color: #64748b;
+  transform: translateY(-2px);
+}
+
+/* Register - primary button */
+.navbar-auth-links a:last-child {
+  color:#d1d5db;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.navbar-auth-links a:last-child:hover {
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .navbar-auth-links {
+    gap: 8px;
+  }
+
+  .navbar-auth-links a {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}

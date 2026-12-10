@@ -66,7 +66,7 @@ const router = Router();
 
 // Public routes: everyone can view players
 router.get("/", getAllPlayersController);
-router.get("/:id", getPlayerByIdController);
+router.get("/:id", authenticate, getPlayerByIdController);
 
 // Protected routes: only admins can manage players
 router.post(

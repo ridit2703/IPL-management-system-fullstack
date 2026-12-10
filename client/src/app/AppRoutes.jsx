@@ -58,7 +58,7 @@ function AppRoutes() {
 
       
        <Route path="/teams/:id" element={<TeamDetails />} />
-          
+        <Route path="/players/:id" element={<PlayerDetails />} />
 
         {/* Owner-only routes */}
         <Route element={<RoleRoute allowedRoles={["owner"]} />}>

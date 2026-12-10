@@ -1,7 +1,55 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getPlayerById } from "../player.service";
+import "../Player.css";
+
 function PlayerDetails() {
+  const { id } = useParams();
+
+  const [player, setPlayer] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchPlayer = async () => {
+      try {
+        const response = await getPlayerById(id);
+        setPlayer(response.data);
+      } catch (error) {
+        setError(error.message || "Failed to fetch player");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPlayer();
+  }, [id]);
+
+  if (loading) return <p>Loading player details...</p>;
+  if (error) return <p>{error}</p>;
+  if (!player) return <p>Player not found.</p>;
+
   return (
-    <div>
-      <h1>Player Details</h1>
+    <div className="player-details-page">
+      <Link to="/players">← Back to Players</Link>
+
+      <div className="player-details-card">
+        <img
+          src={player.photo || "/default-player.png"}
+          alt={player.name}
+        />
+
+        <h1>{player.name}</h1>
+        <p>Role: {player.role}</p>
+        <p>Age: {player.age}</p>
+        <p>Nationality: {player.nationality}</p>
+        <p>Team: {player.team?.name || "Not assigned"}</p>
+
+        <div className="player-stats">
+          <span>Runs: {player.runs}</span>
+          <span>Wickets: {player.wickets}</span>
+        </div>
+      </div>
     </div>
   );
 }

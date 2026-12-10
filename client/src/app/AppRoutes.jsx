@@ -45,7 +45,7 @@ function AppRoutes() {
 
       {/* Public viewing routes */}
       <Route path="/teams" element={<Teams />} />
-      <Route path="/teams/:id" element={<TeamDetails />} />
+      {/* //<Route path="/teams/:id" element={<TeamDetails />} /> */}
 
       <Route path="/players" element={<Players />} />
       <Route path="/players/:id" element={<PlayerDetails />} />
@@ -55,7 +55,11 @@ function AppRoutes() {
 
       {/* Authenticated routes */}
       <Route element={<ProtectedRoute />}>
-        
+
+      
+       <Route path="/teams/:id" element={<TeamDetails />} />
+          
+
         {/* Owner-only routes */}
         <Route element={<RoleRoute allowedRoles={["owner"]} />}>
           <Route path="/owner/profile" element={<div>Owner Profile</div>} />

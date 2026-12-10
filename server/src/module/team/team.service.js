@@ -72,4 +72,14 @@ const deleteTeam = async (id) => {
 
     return team;
 };
-export {getAllTeams, createTeam ,updateTeam,deleteTeam};
+
+const getTeamById = async (id) => {
+  const team = await Team.findById(id);
+
+  if (!team) {
+    throw ApiError.notFound("Team not found");
+  }
+
+  return team;
+};
+export {getAllTeams,  getTeamById, createTeam ,updateTeam,deleteTeam};

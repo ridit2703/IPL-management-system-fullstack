@@ -118,8 +118,23 @@ const deleteTeamController = async (req, res, next) => {
   }
 };
 
+const getTeamByIdController = async (req, res, next) => {
+  try {
+    const team = await teamService.getTeamById(req.params.id);
+
+    return ApiResponse.ok(
+      res,
+      "Team fetched successfully",
+      team
+    );
+  } catch (error) {
+    next(error);
+  }
+};
+
 export {
   getAllTeamsController,
+   getTeamByIdController,
   createTeamController,
   updateTeamController,
   deleteTeamController

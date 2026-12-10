@@ -28,6 +28,7 @@ import {
   getAllTeamsController,
   updateTeamController,
   deleteTeamController,
+  getTeamByIdController
 } from "./team.controller.js";
 
 import {
@@ -40,6 +41,12 @@ const router = Router();
 // Public route: everyone can view teams
 router.get("/", getAllTeamsController);
 
+
+router.get(
+  "/:id",
+  authenticate,
+  getTeamByIdController
+);
 // Admin-only routes: manage teams
 router.post(
   "/create",

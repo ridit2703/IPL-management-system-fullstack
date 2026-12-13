@@ -47,19 +47,51 @@
 
 
 
+// import { Link } from "react-router-dom";
+// import "../Player.css";
+
+// function PlayerCard({ player }) {
+//   return (
+//     <Link
+//       to={`/players/${player._id}`}
+//       className="player-card"
+//     >
+//       <img
+//         src={player.photo || "/default-player.png"}
+//         alt={player.name}
+//         className="player-photo"
+//       />
+
+//       <h3>{player.name}</h3>
+//     </Link>
+//   );
+// }
+
+// export default PlayerCard;
+
+
+
+
 import { Link } from "react-router-dom";
 import "../Player.css";
 
 function PlayerCard({ player }) {
+  const handleImageError = (event) => {
+    event.currentTarget.src = "/default-player.png";
+  };
+
   return (
     <Link
       to={`/players/${player._id}`}
       className="player-card"
+      aria-label={`View ${player.name}'s profile`}
     >
       <img
         src={player.photo || "/default-player.png"}
         alt={player.name}
         className="player-photo"
+        loading="lazy"
+        onError={handleImageError}
       />
 
       <h3>{player.name}</h3>

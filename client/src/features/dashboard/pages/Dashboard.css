@@ -111,6 +111,7 @@
   border-radius: 18px;
   background: linear-gradient(120deg, #eff6ff, #f8fafc, #fefce8);
   border: 1px solid #dbeafe;
+  text-align: center;
 }
 
 .dashboard-eyebrow {
@@ -131,9 +132,12 @@
 }
 
 .dashboard-hero > p:not(.dashboard-eyebrow) {
+  width: 100%;
   max-width: 650px;
+  margin: 16px auto 0;
   color: #64748b;
   line-height: 1.7;
+  text-align: center;
 }
 
 .dashboard-hero-cta {

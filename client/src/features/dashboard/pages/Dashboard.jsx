@@ -121,62 +121,7 @@ function Dashboard() {
 
   return (
     <div className="dashboard-page">
-      {/* Navigation */}
-      {/* <header className="dashboard-header">
-        <nav className="dashboard-nav">
-          <Link to="/dashboard" className="dashboard-brand">
-            IPL<span> Manager</span>
-          </Link>
-
-          <div className="dashboard-nav-links">
-            <Link to="/dashboard">Home</Link>
-            <Link to="/matches">Matches</Link>
-            <Link to="/teams">Teams</Link>
-            <Link to="/players">Players</Link>
-
-            {isLoggedIn ? (
-              <>
-                {isAdmin && <Link to="/admin">Admin Panel</Link>}
-
-                {isOwner && (
-                  <Link to="/owner/my-team">My Team</Link>
-                )}
-
-                {isPlayer && (
-                  <Link to="/player/profile">My Profile</Link>
-                )}
-
-                <span className="dashboard-user">
-                  Hi, {user?.name}
-                </span>
-
-                <button
-                  onClick={handleLogout}
-                  className="dashboard-button dashboard-logout"
-                >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="dashboard-button dashboard-login"
-                >
-                  Login
-                </Link>
-
-                <Link
-                  to="/register"
-                  className="dashboard-button dashboard-register"
-                >
-                  Register
-                </Link>
-              </>
-            )}
-          </div>
-        </nav>
-      </header> */}
+      
 
       <main className="dashboard-main">
         {/* Hero */}

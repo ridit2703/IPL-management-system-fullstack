@@ -30,6 +30,7 @@ import {
   getAllTeamsController,
   updateTeamController,
   deleteTeamController,
+  getTeamDetailsController,
   getTeamByIdController
 } from "./team.controller.js";
 
@@ -71,6 +72,12 @@ router.delete(
   authenticate,
   authorize("admin"),
   deleteTeamController
+);
+
+router.get(
+  "/:id/details",
+  authenticate,
+  getTeamDetailsController
 );
 
 export default router;

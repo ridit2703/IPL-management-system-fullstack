@@ -44,10 +44,16 @@ function PlayerDetails() {
         <p>Age: {player.age}</p>
         <p>Nationality: {player.nationality}</p>
         <p>Team: {player.team?.name || "Not assigned"}</p>
-
         <div className="player-stats">
-          <span>Runs: {player.runs}</span>
-          <span>Wickets: {player.wickets}</span>
+          <div>
+            <span className="stat-number">{player.runs || 0}</span>
+            <span className="stat-label">Total Runs</span>
+          </div>
+
+          <div>
+            <span className="stat-number">{player.wickets || 0}</span>
+            <span className="stat-label">Total Wickets</span>
+          </div>
         </div>
       </div>
     </div>

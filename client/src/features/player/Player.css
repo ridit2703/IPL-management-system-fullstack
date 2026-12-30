@@ -556,3 +556,200 @@
     transition: none;
   }
 }
+
+/* ================================
+   Player Details Page
+================================ */
+
+.player-details-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f4f7fb;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Back Button */
+
+.player-details-page > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  color: #2563eb;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.player-details-page > a:hover {
+  color: #1d4ed8;
+  transform: translateX(-4px);
+}
+
+/* Main Player Card */
+
+.player-details-card {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e8edf5;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.player-details-card:hover {
+  box-shadow: 0 16px 45px rgba(15, 23, 42, 0.12);
+}
+
+/* Player Image */
+
+.player-details-card img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #e0eaff;
+  background: #f1f5f9;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 18px rgba(37, 99, 235, 0.15);
+}
+
+/* Player Name */
+
+.player-details-card h1 {
+  margin: 10px 0 25px;
+  color: #172554;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+/* Player Information */
+
+.player-details-card p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 500px;
+  margin: 12px auto;
+  padding: 14px 18px;
+  background: #f8fafc;
+  border: 1px solid #edf1f7;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.player-details-card p:hover {
+  background: #eff6ff;
+}
+
+.player-details-card p strong {
+  color: #1e293b;
+}
+
+/* Player Statistics */
+
+.player-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 500px;
+  margin: 30px auto 0;
+}
+.player-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 500px;
+  margin: 30px auto 0;
+}
+
+.player-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+.player-stats > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.12);
+}
+
+.stat-number {
+  color: #1e40af;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.stat-label {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* Loading, Error and Empty States */
+
+.player-details-page > p {
+  max-width: 500px;
+  margin: 80px auto;
+  padding: 25px;
+  text-align: center;
+  color: #475569;
+  background: #ffffff;
+  border-radius: 12px;
+  font-size: 16px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+  .player-details-page {
+    padding: 25px 15px;
+  }
+
+  .player-details-card {
+    padding: 25px 18px;
+  }
+
+  .player-details-card img {
+    width: 135px;
+    height: 135px;
+  }
+
+  .player-details-card h1 {
+    font-size: 25px;
+  }
+
+  .player-details-card p {
+    font-size: 13px;
+    padding: 12px;
+  }
+
+  .player-stats {
+    gap: 12px;
+  }
+
+  .player-stats > div {
+  padding: 18px 10px;
+}
+
+.stat-number {
+  font-size: 24px;
+}
+}
+
